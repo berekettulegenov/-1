@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Десятый: мини-футбол 5 на 5</title>
+<meta name="claude:search" content="Сайт сервиса «Десятый» для мини-футбола 5 на 5. Посетитель ставит игроков на синее поле и видит шанс полного состава, записывается на игры рядом, создаёт свою игру, отвечает на напоминание, ставит скидку на пустые часы поля. Синий фон, оранжевые и жёлтые манишки. Другие названия: поиск игроков, сбор команды, pickup football app, landing page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14151d);--ink:light-dark(#0d1440,#eef0ff);--soft:light-dark(#4a5078,#b3b8d8);--line:light-dark(#cfd4ee,#383c58);--panel:light-dark(#eceffc,#20222f);--blue:#2438d6;--court:#3350f2;--or:#ff6b1f;--ye:#ffd91f;--navy:#0d1440}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:16px}
+h1,h2,h3,.big{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:900;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,52px)}h3{font-size:27px}p{margin:0;max-width:66ch}ul,ol{margin:0;padding-left:1.15em}li+li{margin-top:6px}
+button,select{font:inherit;color:inherit;min-height:44px;cursor:pointer}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.btn{border:0;border-radius:6px;background:var(--or);color:var(--navy);font-weight:800;padding:10px 18px}.btn:disabled{opacity:.5;cursor:default}.btn.alt{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+.scroll{overflow-x:auto}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--blue);color:#fff;padding-top:0}
+nav{display:flex;align-items:center;gap:8px;padding:12px 0 20px}nav b{font:900 28px/1 "Sofia Sans Extra Condensed",sans-serif;margin-right:auto}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:6px}nav a[aria-current]{background:#fff;color:var(--blue)}
+nav a:hover{background:#1a29a8}@media(max-width:720px){.dk{display:none}}
+.play{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 44px;align-items:center}
+h1{font-size:clamp(40px,5.4vw,66px)}.lead{font-size:20px;margin-top:14px}
+.court{position:relative;aspect-ratio:8/5;background:radial-gradient(circle at 30% 10%,#5d78ff,transparent 60%),var(--court);border-radius:6px;box-shadow:0 14px 0 #1a29a8;overflow:hidden}
+.court::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background:repeating-linear-gradient(45deg,#000 0 1px,transparent 1px 15px),repeating-linear-gradient(-45deg,#000 0 1px,transparent 1px 15px)}
+.court i{position:absolute;border:3px solid #fff;opacity:.9}
+.l1{inset:5% 4%}.l2{left:50%;top:5%;bottom:5%;border-width:0 0 0 3px!important}.l3{width:20%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+.l4,.l5{width:13%;top:25%;bottom:25%}.l4{left:4%;border-radius:0 90px 90px 0}.l5{right:4%;border-radius:90px 0 0 90px}
+.l6,.l7{width:2%;top:41%;bottom:41%;background:#ffffff55}.l6{left:2%}.l7{right:2%}
+.ball{position:absolute;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 45%,#c6ccf0);left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:4px 5px 0 #1a29a866}
+.pl{position:absolute;left:var(--a);top:var(--b);transform:translate(-50%,-50%);width:84px;border:0;background:none;color:#fff;padding:0;text-align:center;font-weight:800;font-size:15px;line-height:1.1;z-index:1}
+.pl svg,.sub svg{display:block;width:46px;margin:0 auto 3px;filter:none}.pl span{display:inline-block;background:var(--court);border-radius:3px;padding:1px 4px}.sub span{font-weight:800}.pl.no,.sub.no{opacity:.35;text-decoration:line-through}
+.pl.gap svg{animation:pulse 1.4s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(1.14)}}
+.subs{display:flex;align-items:center;gap:10px;margin-top:28px;flex-wrap:wrap}.sub{border:0;background:none;color:#fff;font-weight:800;font-size:15px;line-height:1.1;width:72px;padding:0}.subs span{font-weight:600}
+.meter{margin-top:24px}.meter .big{font-size:88px;line-height:.85}.track{position:relative;height:16px;background:#1a29a8;border-radius:3px;margin:12px 0 24px}.track div{height:100%;background:var(--ye);border-radius:3px;transition:width .35s}.track::after{content:"цель 85%";position:absolute;left:85%;top:-4px;height:24px;background:linear-gradient(#fff,#fff) 0 0/3px 24px no-repeat;font-size:14px;line-height:1;padding:25px 0 0;margin-left:-1px;text-indent:-32px;white-space:nowrap;width:3px}
+#tip{min-height:3em;font-weight:600;margin-top:6px}.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.bench{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px;margin-top:14px}
+.cand{display:grid;grid-template-columns:1fr auto;gap:0 10px;text-align:left;background:#1a29a8;color:#fff;border:0;border-radius:6px;padding:9px 14px;align-items:center}.cand b{font-size:19px;line-height:1.2}.cand small{font-size:15px;grid-column:1;color:#d5dbff}.cand em{grid-row:1/3;grid-column:2;font:900 30px/1 "Sofia Sans Extra Condensed",sans-serif}.cand:hover{background:#13208c}
+.note{font-size:15px;margin-top:14px;max-width:75ch}
+@media(max-width:820px){.play{grid-template-columns:minmax(0,1fr)}.meter .big{font-size:72px}}
+@media(max-width:560px){.court{aspect-ratio:5/7}.pl{left:var(--b);top:var(--a);width:74px}.l1{inset:4% 5%}.l2{left:5%;right:5%;top:50%;bottom:auto;border-width:3px 0 0!important}.l3{width:30%}.l4,.l5{width:auto;height:13%;left:25%;right:25%;top:4%;bottom:auto;border-radius:0 0 90px 90px}.l5{top:auto;bottom:4%;border-radius:90px 90px 0 0}.l6,.l7{width:auto;height:2%;left:40%;right:40%;top:2%;bottom:auto}.l7{top:auto;bottom:2%}nav a{padding:10px 9px}.bench{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cand{padding:8px 10px}.lead{font-size:18px}}
+</style>
+<header class="band hero"><div class="in">
+<nav><b>Десятый</b><a href="#games">Игры</a><a href="#create">Создать</a><a href="#how" class="dk">Как работает</a><a href="#owners" class="dk">Владельцам</a><a href="#faq" class="dk">Вопросы</a></nav>
+<div class="play" id="demo">
+<div><h1>Девять уже на поле. Найдём десятого</h1>
+<p class="lead">Сервис для мини-футбола 5 на 5: собирает состав, считает шанс, что игра состоится, и подсказывает, сколько людей позвать.</p><div class="acts"><a class="btn" href="#games" style="text-decoration:none">Найти игру</a><a class="btn alt" href="#create" style="text-decoration:none">Собрать свою</a></div></div>
+<div style="grid-row:span 2"><div class="court" id="court"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i><i class="l6"></i><i class="l7"></i><span class="ball"></span></div>
+<div class="subs" id="subs"></div></div>
+<div class="meter"><div class="big" id="pct">0%</div><p>шанс, что придут хотя бы десять</p><div class="track"><div id="bar" style="width:0"></div></div>
+<p id="tip" aria-live="polite"></p><div class="acts"><button class="btn alt" id="run">Разыграть вечер</button><button class="btn alt" id="reset">Сначала</button></div></div>
+</div>
+<h3 style="margin-top:36px">Кто свободен сегодня в 20:00</h3>
+<div class="bench" id="bench"></div>
+<p class="note">Нажмите на игрока, чтобы позвать его, и на манишку на поле, чтобы убрать. Игроки и их явка придуманы для демонстрации, шанс считается по-настоящему.</p>
+</div></header>
+
+<main>
+<style>
+.hd{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.fl{display:flex;flex-wrap:wrap;gap:8px}.fl button{border:2px solid var(--line);background:none;border-radius:6px;padding:8px 14px;font-weight:600}.fl [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.gm{background:var(--panel);border-radius:8px;padding:18px 20px;display:grid;gap:12px;align-content:start}.gm.my{background:var(--ye);color:var(--navy)}
+.gm header{display:flex;justify-content:space-between;gap:12px}.gm .tm{font:900 40px/1 "Sofia Sans Extra Condensed",sans-serif;text-align:right}.gm small{font-size:16px;display:block;line-height:1.3}
+.dots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.dots i{height:22px;border-radius:3px;background:light-dark(#cfd6f5,#3a3f60)}.dots .y{background:var(--blue)}.my .dots i{background:#e0b900}.my .dots .y{background:var(--navy)}.dots i:nth-child(10){margin-right:5px}
+.gm footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gm footer b{font-size:20px}.gm .alt{color:inherit}
+.ye{background:var(--ye);color:var(--navy)}.bl{background:var(--blue);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 64px;align-items:center}.two p+p,.two h2+p{margin-top:16px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}form label{font-weight:600}form .w{grid-column:1/-1}
+input,select{font:inherit;font-size:18px;width:100%;min-height:48px;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:8px 12px;margin-top:5px;color-scheme:light}
+.ye .btn{background:var(--navy);color:#fff}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:28px}.st h3{margin:14px 0 8px;font-size:30px}.st svg{width:64px;display:block}.st svg path[stroke]{stroke:var(--soft);fill:none}.st svg path[stroke]+text{fill:var(--soft)}.st .ic{display:flex;gap:6px;height:74px;align-items:end}
+.ph{background:var(--navy);border-radius:34px;padding:14px;max-width:340px;width:100%;margin:auto;color:#fff}.ph>div{background:linear-gradient(#3350f2,#1a29a8);border-radius:22px;padding:34px 16px 22px;min-height:370px;display:grid;align-content:space-between;gap:18px}.ph time{font:900 84px/.9 "Sofia Sans Extra Condensed",sans-serif;text-align:center;display:block}.ms{background:#fff;color:var(--navy);border-radius:14px;padding:16px}.ms p{margin:4px 0 0!important;line-height:1.35}.ms .acts button{flex:1;padding:8px}
+.ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,20px);height:310px;align-items:end;border-bottom:3px solid #fff}.ch div{background:#8d9bff;color:var(--navy);border-radius:4px 4px 0 0;display:flex;justify-content:center;padding-top:8px;font:900 clamp(34px,5vw,54px)/1 "Sofia Sans Extra Condensed",sans-serif}.ch .on{background:var(--ye)}.cx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,20px);text-align:center;font-weight:600;margin-top:8px;font-size:clamp(16px,2vw,18px)}
+.wk{display:grid;grid-template-columns:46px repeat(7,minmax(0,1fr));gap:4px;font-size:15px;text-align:center;align-items:center}.wk button{min-height:44px;border:0;border-radius:4px;padding:0;font-weight:800;font-size:15px;background:var(--panel);color:inherit;box-shadow:inset 0 0 0 2px var(--line)}.wk .z{background:var(--blue);color:#fff;box-shadow:none;cursor:default}.wk .s{background:var(--or);color:var(--navy);box-shadow:none}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;font-size:20px;padding:15px 0}details p{padding:0 0 18px}
+@media(max-width:600px){.wk{grid-template-columns:42px repeat(7,minmax(0,1fr));gap:3px}.wk button{font-size:13px}.fl button{padding:8px 11px}}
+@media(max-width:820px){.two,.st{grid-template-columns:minmax(0,1fr)}.rev>:first-child{order:2}}
+</style>
+<section class="band" id="games"><div class="in"><div class="hd"><h2>Игры рядом</h2><div class="fl" id="fl"></div></div><div class="gs" id="gs"></div><p id="gn" aria-live="polite" style="margin-top:18px;font-weight:600"></p></div></section>
+
+<section class="band ye" id="create"><div class="in two"><div><h2>Соберите свою игру</h2><p>Укажите поле и время. Игра появится в списке, и к ней смогут присоединиться те, кто свободен рядом.</p><p class="big" id="pp" style="font-size:64px;margin-top:22px"></p><p style="margin-top:4px">с человека, если придут двенадцать</p></div>
+<form id="fm"><label class="w" for="f1">Поле<input id="f1" maxlength="40" required value="Арена у школы"></label><label for="f2">День<select id="f2"><option>Сегодня</option><option>Завтра</option><option>Послезавтра</option></select></label><label for="f3">Время<input id="f3" type="time" required value="19:00"></label><label for="f4">Цена поля, ₸<input id="f4" type="number" inputmode="numeric" min="0" max="200000" step="100" required value="12000"></label><label for="f5">Вас уже<input id="f5" type="number" inputmode="numeric" min="1" max="11" required value="6"></label><label class="w" for="f6">Уровень<select id="f6"><option>Для начинающих</option><option selected>Средний</option><option>Сильный</option></select></label><div class="w"><button class="btn">Создать игру</button></div></form></div></section>
+
+<section class="band" id="how"><div class="in"><h2>Как это работает</h2><div class="st" id="st"></div></div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in two rev"><div class="ph"><div><time>17:00</time><div class="ms"><b>Десятый</b><p id="mt" aria-live="polite"></p><div class="acts" id="ma"></div></div></div></div><div><h2>За три часа спросим каждого, придёт ли он</h2><p>Если человек не сможет, он нажмёт одну кнопку. Его место сразу освободится, и организатор увидит, кого можно позвать взамен.</p><p>Попробуйте ответить на сообщение.</p></div></div></section>
+
+<section class="band bl"><div class="in two"><div><h2>Зовите двенадцать, а не десять</h2><p>Даже если каждый приходит в девяти случаях из десяти, все десять соберутся только в 35% игр. Двое запасных поднимают шанс до 89%.</p><p>Запасные меняются по ходу игры, и каждый платит меньше.</p></div><div><div class="ch" id="ch" role="img" aria-label="Шанс, что придут десять: из 10 приглашённых 35%, из 11 70%, из 12 89%, из 13 97%"></div><div class="cx"><span>10</span><span>11</span><span>12</span><span>13</span></div><p style="margin-top:8px;text-align:center">Сколько человек позвали</p></div></div></section>
+
+<section class="band" id="owners"><div class="in two"><div><h2>Владельцам полей: заполните пустые часы</h2><p>В расписании видно, когда поле простаивает. Нажмите на свободный час, чтобы поставить скидку 20%, и её увидят игроки рядом.</p><p id="wm" aria-live="polite" style="font-weight:600"></p></div><div class="wk" id="wk"></div></div></section>
+
+<section class="band" id="faq" style="border-top:2px solid var(--line)"><div class="in"><h2 style="margin-bottom:14px">Частые вопросы</h2>
+<details open><summary>Можно прийти одному, без команды?</summary><p>Да. Выберите игру, где не хватает людей, и запишитесь. Команды делят уже на поле.</p></details>
+<details><summary>Что будет, если я записался и не пришёл?</summary><p>Это останется в истории явки. Организатор увидит, например, «пришёл 3 из 6», и может позвать другого. Если отказаться заранее, история не портится.</p></details>
+<details><summary>Как делят оплату?</summary><p>Цену поля делят поровну на всех, кто пришёл. Деньги собирает организатор, сервис их не принимает.</p></details>
+<details><summary>Я новичок, у меня нет истории. Меня позовут?</summary><p>Да. Пока игр мало, сервис считает вашу явку равной 90%, как у обычного игрока.</p></details>
+<details><summary>Что, если людей так и не набралось?</summary><p>За три часа до начала сервис предложит перенести игру, чтобы никто не приехал зря.</p></details></div></section>
+</main>
+<footer class="band" style="background:var(--navy);color:#fff;padding-block:34px"><div class="in" style="display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:center"><div><b style="font:900 32px/1 'Sofia Sans Extra Condensed',sans-serif">Десятый</b><p style="font-size:16px;margin-top:6px">Учебный проект. Игры, поля и игроки придуманы.</p></div><a class="btn" href="#games" style="text-decoration:none">Найти игру</a></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),pc=x=>Math.round(x*100)+'%';
+// Игроки: имя, сколько раз пришёл, на сколько игр записывался
+const P=[['Арман',19,20],['Данияр',17,19],['Тимур',22,25],['Ерлан',9,10],['Санжар',14,15],['Нурлан',11,13],['Илья',28,30],['Алишер',8,8],['Руслан',15,17],['Мади',18,19],['Азамат',12,13],['Виктор',3,6],['Бекзат',0,0],['Олжас',20,24],['Жандос',7,7],['Кирилл',5,9]];
+const pos=[[11,50],[25,24],[25,76],[39,36],[39,66],[89,50],[75,24],[75,76],[61,36],[61,66]];
+const START=[0,1,2,3,4,5,6,7,8,null,null,null,null];
+const prob=i=>(P[i][1]+9)/(P[i][2]+10); // 10 условных игр с явкой 90%
+// Шанс, что из списка придут хотя бы need человек
+const atLeast=(ps,need)=>{let d=[1];for(const p of ps){const n=Array(d.length+1).fill(0);d.forEach((v,k)=>{n[k]+=v*(1-p);n[k+1]+=v*p});d=n}return d.slice(need).reduce((a,b)=>a+b,0)};
+let S={slots:[...START],games:0,ok:0},away=[],res='';
+const bib=(c,n)=>`<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M10 2Q13 2 14 4Q20 14 26 4Q27 2 30 2L34 3Q32 13 38 19L37 41Q20 46 3 41L2 19Q8 13 6 3Z" ${c?`fill="${c}"`:'fill="#ffffff22" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"'}/>${c?'<path d="M30 2L34 3Q32 13 38 19L37 41Q33 43 29 43.6Z" fill="#0d1440" opacity=".16"/>':''}<text x="20" y="34" text-anchor="middle" font-family="Sofia Sans Extra Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="21" fill="${c?'#0d1440':'#fff'}">${n}</text></svg>`;
+const slot=(i,cls,st)=>{const p=S.slots[i],gap=p==null;return`<button class="${cls}${gap&&i<10?' gap':''}${away.includes(i)?' no':''}" data-s="${i}" style="${st}" aria-label="${gap?'Свободное место '+(i+1):'Убрать: '+P[p][0]}">${bib(gap?'':i<5?'#ff6b1f':i<10?'#ffd91f':'#fff',gap?'+':i+1)}<span>${gap?'Свободно':P[p][0]}</span></button>`};
+function demo(){
+ const inn=S.slots.filter(x=>x!=null),ch=atLeast(inn.map(prob),10),free=P.map((_,i)=>i).filter(i=>!inn.includes(i));
+ $('court').querySelectorAll('.pl').forEach(e=>e.remove());
+ $('court').insertAdjacentHTML('beforeend',pos.map((q,i)=>slot(i,'pl',`--a:${q[0]}%;--b:${q[1]}%`)).join(''));
+ $('subs').innerHTML='<span>Запасные</span>'+[10,11,12].map(i=>slot(i,'sub','')).join('');
+ $('pct').textContent=pc(ch);$('bar').style.width=ch*100+'%';
+ const n=inn.length;
+ $('tip').textContent=res||(n<10?`Не хватает: ${10-n}. Позовите игрока из списка.`:ch>=.85?`Позвали ${n}. Цель достигнута, запись можно закрывать.`:n<13?`Позвали ${n}. Добавьте ещё одного, чтобы подстраховаться.`:'Мест больше нет. Замените самого ненадёжного игрока.');
+ $('run').disabled=n<10;
+ $('bench').innerHTML=free.map(i=>`<button class="cand" data-c="${i}"${n>12?' disabled':''}><b>${P[i][0]}</b><small>${P[i][2]?`пришёл ${P[i][1]} из ${P[i][2]}`:'новичок, игр нет'}</small><em>${pc(prob(i))}</em></button>`).join('');
+}
+const tap=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;if(S.slots[i]==null){$('bench').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}S.slots[i]=null;
+ // если ушёл игрок основы, его место занимает запасной
+ if(i<10){const r=[10,11,12].find(k=>S.slots[k]!=null);if(r){S.slots[i]=S.slots[r];S.slots[r]=null}}
+ away=[];res='';S.games=S.ok=0;demo()};
+$('court').onclick=tap;$('subs').onclick=tap;
+$('bench').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=S.slots.indexOf(null);if(k<0)return;S.slots[k]=+b.dataset.c;away=[];res='';S.games=S.ok=0;demo()};
+$('run').onclick=()=>{away=[];S.slots.forEach((p,i)=>{if(p!=null&&Math.random()>prob(p))away.push(i)});const n=S.slots.filter(x=>x!=null).length,c=n-away.length;S.games++;if(c>9)S.ok++;
+ res=`Пришли ${c} из ${n}. ${c>9?'Игра состоялась.':'Полного состава нет.'} Сыграно вечеров: ${S.games}, из них удачных: ${S.ok}.`;demo()};
+$('reset').onclick=()=>{S.slots=[...START];away=[];res='';S.games=S.ok=0;demo()};
+
+// Игры рядом
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),money=n=>Math.round(n).toLocaleString('ru-RU')+' ₸';
+const pl=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+S.games2=[['Арена «Юг»','Сегодня','20:00','Средний',9,12000],['Стадион «Заря»','Сегодня','21:00','Сильный',11,18000],['Поле у набережной','Завтра','19:00','Для начинающих',7,9600],['Манеж «Старт»','Завтра','21:30','Средний',10,15000],['Арена «Юг»','Послезавтра','10:00','Для начинающих',5,12000],['Двор на Садовой','Послезавтра','18:00','Сильный',12,9600]].map(a=>({f:a[0],d:a[1],t:a[2],l:a[3],n:a[4],p:a[5],my:0}));
+S.day='Все';S.sale=[];
+const F=['Все','Сегодня','Завтра','Послезавтра'];
+function games(){
+ $('fl').innerHTML=F.map(f=>`<button data-f="${f}" aria-pressed="${f==S.day}">${f}</button>`).join('');
+ const list=S.games2.map((g,i)=>[g,i]).filter(([g])=>S.day=='Все'||g.d==S.day).sort((a,b)=>F.indexOf(a[0].d)-F.indexOf(b[0].d)||a[0].t.localeCompare(b[0].t));
+ $('gs').innerHTML=list.map(([g,i])=>{const k=10-g.n;return`<article class="gm${g.my?' my':''}"><header><div><h3>${esc(g.f)}</h3><small>${g.l}</small></div><div class="tm">${esc(g.t)}<small style="font:600 16px/1.2 'Sofia Sans',sans-serif">${g.d}</small></div></header><div class="dots" aria-hidden="true">${Array.from({length:12},(_,j)=>`<i class="${j<g.n?'y':''}"></i>`).join('')}</div><span>${k>0?`Записались ${g.n}, до игры не хватает ${k}`:g.n<12?`Состав есть, в запасе ${12-g.n} ${pl(12-g.n,'место','места','мест')}`:'Состав и запас заполнены'}</span><footer><b>${money(g.p/12)}</b>${g.my?`<button class="btn alt" data-g="${i}">${g.own?'Убрать игру':'Отменить запись'}</button>`:`<button class="btn" data-g="${i}"${g.n>11?' disabled':''}>${g.n>11?'Мест нет':'Записаться'}</button>`}</footer></article>`}).join('');
+}
+$('fl').onclick=e=>{const b=e.target.closest('[data-f]');if(b){S.day=b.dataset.f;games()}};
+$('gs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=S.games2[b.dataset.g];
+ if(g.own){S.games2.splice(b.dataset.g,1);$('gn').textContent='Игра убрана из списка.'}
+ else if(g.my){g.my=0;g.n--;$('gn').textContent=`Запись на ${g.t} отменена, место свободно.`}
+ else{g.my=1;g.n++;$('gn').textContent=`Вы записаны: ${g.f}, ${g.d.toLowerCase()} в ${g.t}.`}games()};
+// Своя игра
+const price=()=>$('pp').textContent=money((+$('f4').value||0)/12);$('f4').oninput=price;
+$('fm').onsubmit=e=>{e.preventDefault();S.games2.push({f:$('f1').value.trim()||'Моё поле',d:$('f2').value,t:$('f3').value,l:$('f6').value,n:+$('f5').value,p:+$('f4').value,my:1,own:1});S.day='Все';games();$('gn').textContent='Игра создана, она выделена жёлтым в списке.';$('games').scrollIntoView()};
+// Шаги
+$('st').innerHTML=[[[1,2,3].map(n=>bib('#ffd91f',n)).join(''),'Выберите или создайте игру','Видно поле, время, уровень и сколько людей уже записалось.'],[bib('#ff6b1f','✓')+bib('#ff6b1f','✓')+bib('','?'),'Сервис считает шанс','Он помнит, кто обычно приходит, а кто записывается и пропадает.'],[bib('#8d9bff','10'),'Найдём замену','Если кто-то отказался, организатор сразу видит свободных игроков рядом.']].map(x=>`<div><div class="ic">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('');
+// Сообщение
+function msg(k){$('mt').textContent=k==1?'Отлично, ждём вас в 20:00. Арена «Юг».':k==2?'Спасибо, что предупредили. Место свободно, приглашение ушло Азамату.':'Сегодня игра в 20:00, Арена «Юг». Придёте?';$('ma').innerHTML=k?'<button class="btn" data-m="0">Ответить заново</button>':'<button class="btn" data-m="1">Приду</button><button class="btn alt" data-m="2">Не смогу</button>'}
+$('ma').onclick=e=>{const b=e.target.closest('[data-m]');if(b)msg(+b.dataset.m)};
+$('ch').innerHTML=[10,11,12,13].map(n=>{const v=atLeast(Array(n).fill(.9),10);return`<div class="${n==12?'on':''}" style="height:${v*100}%">${pc(v)}</div>`}).join('');
+// Расписание поля: 1 = занято
+const W=['0000011','0100011','0010111','1111111','1111111','1011101'],H=[10,13,16,19,20,21],D=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+function week(){$('wk').innerHTML='<span></span>'+D.map(d=>`<b>${d}</b>`).join('')+W.map((r,i)=>`<span>${H[i]}:00</span>`+[...r].map((c,j)=>{const k=i+'-'+j,s=S.sale.includes(k);return c=='1'?`<button class="z" disabled aria-label="${D[j]} ${H[i]}:00 занято"></button>`:`<button class="${s?'s':''}" data-w="${k}" aria-pressed="${s}" aria-label="${D[j]} ${H[i]}:00 свободно">${s?'−20%':''}</button>`}).join('')).join('');
+ const t=W.join('').length,z=[...W.join('')].filter(c=>c=='1').length;$('wm').textContent=`Занято ${z} из ${t} часов. Со скидкой: ${S.sale.length}.`}
+$('wk').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const k=b.dataset.w,i=S.sale.indexOf(k);i<0?S.sale.push(k):S.sale.splice(i,1);week()};
+const start=d=>{if(d&&d.games2&&d.slots)S={...S,...d};demo();games();price();msg(0);week()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
